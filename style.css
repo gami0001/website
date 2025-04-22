@@ -54,7 +54,7 @@
   height: 100%;
   position: absolute;
   top: 0;
-  left: 0;
+  left: -12%;
 }
 /* #game_foreground {
   width: 100%;
@@ -77,8 +77,8 @@
 
 #sut_container {
   position: absolute;
-  width: 10%;
-  aspect-ratio: 1/1;
+  width: 7%;
+  aspect-ratio: 283/201;
 }
 
 #sut_sprite {
@@ -120,8 +120,8 @@
 
 #kniv_container {
   position: absolute;
-  width: 15%;
-  aspect-ratio: 1/1;
+  width: 10%;
+  aspect-ratio: 283/139;
 }
 
 #kniv_sprite {
@@ -161,37 +161,51 @@
   background-size: cover;
 } */
 
-#gladbaby_container {
+#time_container {
   position: absolute;
-  width: 50%;
-  aspect-ratio: 641/537;
-  top: 32%;
-  left: 45%;
+  width: 20%;
+  aspect-ratio: 30/5;
+  border: 3px solid black;
+  background-color: rgb(255, 255, 255);
+  left: 72%;
+  top: 2%;
 }
 
-#gladbaby_sprite {
+#time_sprite {
+  position: absolute;
   width: 100%;
   height: 100%;
-  background-image: url(img/gladbaby.svg);
-  background-size: cover;
+  transform-origin: left;
+  background-color: rgb(9, 141, 0);
 }
 
-#timer_board {
-  width: 30%;
-  aspect-ratio: 800/160;
-  position: absolute;
-  top: 0%;
-  left: 70%;
-  background-image: url(img/timer.svg);
-  background-size: cover;
+.timer {
+  animation-name: timer_kf;
+  animation-duration: 60s;
+  animation-iteration-count: 1;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+@keyframes timer_kf {
+  25% {
+    background-color: rgb(255, 217, 0);
+  }
+  50% {
+    background-color: rgb(255, 128, 0);
+  }
+  100% {
+    scale: 0 1;
+    background-color: rgb(154, 0, 0);
+  }
 }
 
 #score_board {
   width: 20%;
   aspect-ratio: 430/42;
   position: absolute;
-  top: 68%;
-  left: 10%;
+  top: 3%;
+  left: 50%;
   background-image: url(svg/ui_points.svg);
   background-size: cover;
 }
@@ -207,6 +221,28 @@
 } */
 
 .pos1 {
+  left: 20%;
+}
+
+.pos2 {
+  left: 27%;
+}
+.pos3 {
+  left: 32%;
+}
+
+.pos4 {
+  left: 38%;
+}
+.pos5 {
+  left: 45%;
+}
+
+.pos6 {
+  left: 50%;
+}
+
+/* .pos1 {
   top: 35%;
 }
 
@@ -227,7 +263,7 @@
 
 .pos6 {
   top: 75%;
-}
+} */
 
 .delay1 {
   animation-delay: 0s;
@@ -250,6 +286,28 @@
 .delay6 {
   animation-delay: 1s;
 }
+
+#liv1,
+#liv2,
+#liv3 {
+  width: 35%;
+  aspect-ratio: 322/382;
+  background-image: url(img/hjerte.svg);
+  background-size: cover;
+}
+
+.gray {
+  filter: grayscale(90%);
+}
+
+#hjerte_board {
+  position: absolute;
+  top: 8%;
+  left: 75%;
+  width: 15%;
+  display: flex;
+}
+
 #point {
   position: absolute;
   top: 1%;
@@ -261,9 +319,9 @@
   animation-play-state: paused;
 }
 
-.flyv {
+/* .flyv {
   animation-name: flyv_kf;
-  animation-duration: 3s;
+  animation-duration: 2s;
   animation-iteration-count: infinite;
   animation-timing-function: linear;
   animation-fill-mode: both;
@@ -274,8 +332,37 @@
     transform: translateX(-110%);
   }
   100% {
-    transform: translateX(650%);
+    transform: translateX(500%);
   }
+} */
+
+.fald {
+  animation-name: fald_kf;
+  /* animation-duration: 2s; */
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+@keyframes fald_kf {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(1000%);
+  }
+}
+
+.speed1 {
+  animation-duration: 5s;
+}
+
+.speed2 {
+  animation-duration: 4s;
+}
+
+.speed3 {
+  animation-duration: 3s;
 }
 
 .forsvind {
