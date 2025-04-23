@@ -2,6 +2,8 @@
   width: 100%;
   aspect-ratio: 16/9;
   position: relative;
+  overflow: hidden;
+  /* container-type: inline-size; */ /*Min VScode melder fejl for denne kode */
 }
 
 #game {
@@ -15,38 +17,170 @@
 #start {
   width: 100%;
   height: 100%;
+  z-index: 1000;
   position: absolute;
-  top: 0;
-  left: 0;
-  display: none;
+  background-size: 100%;
+  background-image: url(img/startskaerm.svg);
+}
+
+#start_knap {
+  position: absolute;
+  top: 65%;
+  left: 67%;
+  width: 20%;
+  background-size: 100%;
+  background-image: url(img/startknap.svg);
+  cursor: pointer;
+  aspect-ratio: 504/284;
+}
+
+.overskrift {
+  position: absolute;
+  top: 16%;
+  left: 62%;
+  font-size: 70px;
+
+  animation-name: shake_kf;
+  animation-duration: 1s;
+  animation-timing-function: linear;
+  animation-direction: alternate;
+  animation-iteration-count: infinite;
+}
+
+@keyframes shake_kf {
+  0% {
+    transform: translate(1px, 1px) rotate(0deg);
+  }
+  10% {
+    transform: translate(-1px, -2px) rotate(-1deg);
+  }
+  20% {
+    transform: translate(-3px, 0px) rotate(1deg);
+  }
+  30% {
+    transform: translate(3px, 2px) rotate(0deg);
+  }
+  40% {
+    transform: translate(1px, -1px) rotate(1deg);
+  }
+  50% {
+    transform: translate(-1px, 2px) rotate(-1deg);
+  }
+  60% {
+    transform: translate(-3px, 1px) rotate(0deg);
+  }
+  70% {
+    transform: translate(3px, 1px) rotate(-1deg);
+  }
+  80% {
+    transform: translate(-1px, -1px) rotate(1deg);
+  }
+  90% {
+    transform: translate(1px, 2px) rotate(0deg);
+  }
+  100% {
+    transform: translate(1px, -2px) rotate(-1deg);
+  }
+}
+
+#spil_knap {
+  position: absolute;
+  top: 65%;
+  left: 42%;
+  width: 20%;
+  background-size: 100%;
+  background-image: url(img/spilknap.svg);
+  cursor: pointer;
+  aspect-ratio: 474/226;
+
+  animation-name: pulse_kf;
+  animation-duration: 0.5s;
+  animation-timing-function: linear;
+  animation-direction: alternate;
+  animation-iteration-count: infinite;
+}
+
+@keyframes pulse_kf {
+  100% {
+    scale: 1.2;
+  }
+}
+
+#howTo {
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+  position: absolute;
+  background-size: 100%;
+  background-image: url(img/infoskaerm.svg);
 }
 
 #game_over {
   width: 100%;
   height: 100%;
   position: absolute;
-  top: 0;
-  left: 0;
-  display: none;
+  background-size: 100%;
+  background-image: url(img/gameover.svg);
+}
+
+#game_over_tekst {
+  position: absolute;
+  top: 20%;
+  left: 10%;
+  font-size: 37px;
+}
+
+#gameover_knap {
+  position: absolute;
+  top: 40%;
+  left: 12%;
+  width: 30%;
+  background-size: 100%;
+  background-image: url(img/gameoverknap.svg);
+  cursor: pointer;
+  aspect-ratio: 574/324;
+
+  animation-name: pulse_kf;
+  animation-duration: 0.5s;
+  animation-timing-function: linear;
+  animation-direction: alternate;
+  animation-iteration-count: infinite;
 }
 
 #level_complete {
   width: 100%;
   height: 100%;
   position: absolute;
-  top: 0;
-  left: 0;
+  background-size: 100%;
+  background-image: url(img/gamecomplete.svg);
+}
+
+#levelcomplete_knap {
+  position: absolute;
+  top: 55%;
+  left: 60%;
+  width: 25%;
+  background-size: 100%;
+  background-image: url(img/spiligenknap.svg);
+  cursor: pointer;
+  aspect-ratio: 579/232;
+
+  animation-name: pulse_kf;
+  animation-duration: 0.5s;
+  animation-timing-function: linear;
+  animation-direction: alternate;
+  animation-iteration-count: infinite;
+}
+
+.hide {
   display: none;
 }
 
 #game_background {
   width: 100%;
   height: 100%;
-  position: absolute;
-  top: 0;
-  left: 0;
-  background-image: url(img/Spilleskaerm.svg);
-  background-size: cover;
+  background-image: url(img/spilleskaerm.svg);
+  background-size: 100%;
 }
 
 #game_elements {
@@ -54,17 +188,8 @@
   height: 100%;
   position: absolute;
   top: 0;
-  left: -12%;
+  left: -15%;
 }
-/* #game_foreground {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  top: 0;
-  left: 0;
-  background-image: url(img/gladbaby.svg);
-  background-size: cover;
-} */
 
 #game_ui {
   width: 100%;
@@ -88,12 +213,10 @@
   background-size: cover;
 }
 
-/* #vin_container {
+#vin_container {
   position: absolute;
   width: 7%;
-  aspect-ratio: 62/116;
-  top: 20%;
-  left: -10%;
+  aspect-ratio: 283/401;
 }
 
 #vin_sprite {
@@ -105,10 +228,8 @@
 
 #bamse_container {
   position: absolute;
-  width: 10%;
-  aspect-ratio: 170/230;
-  top: 20%;
-  left: -15%;
+  width: 8%;
+  aspect-ratio: 283/301;
 }
 
 #bamse_sprite {
@@ -116,7 +237,7 @@
   height: 100%;
   background-image: url(img/bamse.svg);
   background-size: cover;
-} */
+}
 
 #kniv_container {
   position: absolute;
@@ -131,12 +252,10 @@
   background-size: cover;
 }
 
-/* #cigaret_container {
+#cigaret_container {
   position: absolute;
   width: 15%;
-  aspect-ratio: 282/105;
-  top: 80%;
-  left: -15%;
+  aspect-ratio: 282/106;
 }
 
 #cigaret_sprite {
@@ -149,9 +268,7 @@
 #klodser_container {
   position: absolute;
   width: 10%;
-  aspect-ratio: 197/167;
-  top: 80%;
-  left: -10%;
+  aspect-ratio: 282/168;
 }
 
 #klodser_sprite {
@@ -159,7 +276,7 @@
   height: 100%;
   background-image: url(img/klodser.svg);
   background-size: cover;
-} */
+}
 
 #time_container {
   position: absolute;
@@ -167,12 +284,11 @@
   aspect-ratio: 30/5;
   border: 3px solid black;
   background-color: rgb(255, 255, 255);
-  left: 72%;
+  left: 75%;
   top: 2%;
 }
 
 #time_sprite {
-  position: absolute;
   width: 100%;
   height: 100%;
   transform-origin: left;
@@ -181,7 +297,7 @@
 
 .timer {
   animation-name: timer_kf;
-  animation-duration: 60s;
+  animation-duration: 30s;
   animation-iteration-count: 1;
   animation-timing-function: linear;
   animation-fill-mode: both;
@@ -210,60 +326,27 @@
   background-size: cover;
 }
 
-/* #hjerte_board {
-  width: 7%;
-  aspect-ratio: 258/258;
-  position: absolute;
-  top: 7%;
-  left: 89%;
-  background-image: url(img/hjerte.svg);
-  background-size: cover;
-} */
-
 .pos1 {
   left: 20%;
 }
 
 .pos2 {
-  left: 27%;
+  left: 30%;
 }
 .pos3 {
-  left: 32%;
+  left: 40%;
 }
 
 .pos4 {
   left: 38%;
 }
 .pos5 {
-  left: 45%;
+  left: 47%;
 }
 
 .pos6 {
-  left: 50%;
+  left: 60%;
 }
-
-/* .pos1 {
-  top: 35%;
-}
-
-.pos2 {
-  top: 55%;
-}
-
-.pos3 {
-  top: 45%;
-}
-
-.pos4 {
-  top: 55%;
-}
-.pos5 {
-  top: 65%;
-}
-
-.pos6 {
-  top: 75%;
-} */
 
 .delay1 {
   animation-delay: 0s;
@@ -303,38 +386,21 @@
 #hjerte_board {
   position: absolute;
   top: 8%;
-  left: 75%;
+  left: 78%;
   width: 15%;
   display: flex;
 }
 
 #point {
   position: absolute;
-  top: 1%;
+  top: 10%;
   left: 62%;
-  font-size: 30px;
+  font-size: 25px;
 }
 
 .frys {
   animation-play-state: paused;
 }
-
-/* .flyv {
-  animation-name: flyv_kf;
-  animation-duration: 2s;
-  animation-iteration-count: infinite;
-  animation-timing-function: linear;
-  animation-fill-mode: both;
-}
-
-@keyframes flyv_kf {
-  0% {
-    transform: translateX(-110%);
-  }
-  100% {
-    transform: translateX(500%);
-  }
-} */
 
 .fald {
   animation-name: fald_kf;
@@ -354,15 +420,15 @@
 }
 
 .speed1 {
-  animation-duration: 5s;
+  animation-duration: 6s;
 }
 
 .speed2 {
-  animation-duration: 4s;
+  animation-duration: 5s;
 }
 
 .speed3 {
-  animation-duration: 3s;
+  animation-duration: 4s;
 }
 
 .forsvind {
