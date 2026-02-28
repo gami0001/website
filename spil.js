@@ -301,12 +301,12 @@ function gameOver() {
 
   document.querySelector("#game_over").classList.remove("hide");
 
+  document.querySelector("#bruh").play();
   if (liv <= 0) {
     document.querySelector("#game_over_tekst").textContent = "Du tabte fordi du mistede alle dine liv! Babys forældre er meget sure på dig";
   } else {
-    document.querySelector("#game_over_tekst").textContent = "Du tabte fordi du ikke fik nok point, du fik " + points + " point";
+    document.querySelector("#game_over_tekst").textContent = "Du tabte fordi du ikke fik nok point, du fik " + point + " point";
   }
-
   document.querySelector("#gameover_knap").addEventListener("click", startGame);
 }
 
@@ -314,6 +314,8 @@ function gameComplete() {
   console.log("gameComplete");
 
   document.querySelector("#level_complete").classList.remove("hide");
+
+  document.querySelector("#letsgo").play();
 
   document.querySelector("#levelcomplete_knap").addEventListener("click", startGame);
 }

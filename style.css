@@ -1,9 +1,23 @@
+* {
+  margin: 0rem;
+  padding: 0rem;
+  box-sizing: border-box;
+}
+img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.forside img {
+  width: 40%;
+  margin-left: 400px;
+}
 #screen {
   width: 100%;
   aspect-ratio: 16/9;
   position: relative;
   overflow: hidden;
-  /* container-type: inline-size; */ /*Min VScode melder fejl for denne kode */
+  container-type: inline-size;
 }
 
 #game {
@@ -38,7 +52,7 @@
   position: absolute;
   top: 16%;
   left: 62%;
-  font-size: 70px;
+  font-size: 5cqw;
 
   animation-name: shake_kf;
   animation-duration: 1s;
@@ -127,7 +141,7 @@
   position: absolute;
   top: 20%;
   left: 10%;
-  font-size: 37px;
+  font-size: 2.5cqw;
 }
 
 #gameover_knap {
@@ -395,7 +409,7 @@
   position: absolute;
   top: 10%;
   left: 62%;
-  font-size: 25px;
+  font-size: 2cqw;
 }
 
 .frys {

@@ -1,0 +1,32 @@
+@media (min-width: 750px) {
+  .grid_1-1-1 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+  }
+
+  .grid_1-1 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+}
+
+h1 {
+  font-weight: 900;
+
+  font-size: 5rem;
+
+  text-align: center;
+
+  color: #0e001c;
+}
+
+h2 {
+  font-weight: 900;
+
+  font-size: 2rem;
+
+  color: #0e001c;
+  text-align: left;
+}
